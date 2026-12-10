@@ -13,11 +13,11 @@
 | 항목 | 내용 |
 | --- | --- |
 | 프로젝트 형태 | 개인 프로젝트 |
-| 개발 기간 | 2026.02.07 ~ 2026.07.02 |
+| 개발 기간 | 2026.02.07 ~ 2026.07.02 (초기 개발·부하 테스트) / 2026.11 (정합성·테스트·문서 고도화) |
 | 담당 범위 | 기획, 시스템 설계, 프론트엔드, 백엔드, 인프라, 테스트 |
 | 주요 기능 | 로그인, 콘서트 조회, 대기열, 좌석 임시 점유, 결제, 잔액 충전, 예매 내역 조회 |
-| 핵심 목표 | 동시성 제어, 트래픽 완충, 데이터 정합성, 장애 관측 가능성 확보 |
-| 배포 환경 | 로컬 Docker Compose, Nginx / AWS EC2 배포 구성 |
+| 핵심 목표 | 동시성 제어, 트래픽 완충, 데이터 정합성, 메트릭·로그 기반 모니터링 |
+| 배포 환경 | 로컬 Docker Compose, Nginx / AWS EC2 수동 배포(`workflow_dispatch`) 구성 *(배포 동작 검증 후 비용 관리를 위해 인스턴스 중지 예정)* |
 
 ## 🛠️ 기술 스택
 
@@ -129,6 +129,10 @@ JWT의 유효성과 토큰 종류는 Interceptor에서 먼저 검증해 권한�
 | 데이터 정합성 | 동일 좌석 중복 예약 0건, 동일 그룹 중복 PAID 결제 없음, 매출 대조 오차 0원 |
 | HTTP 오류 관측 | Grafana에서 5xx 요청률 상승 미관측 / Errors와 Response Errors 별도 집계 |
 
+- **주요 튜닝 항목**: HikariCP 풀 확장(`40 → 80`), Tomcat 스레드·커넥션 조정(`threads.max 400 → 200`, `max-connections 200 → 4096`), Redis Lettuce 풀 및 타임아웃(`250ms`) 적용, MySQL 버퍼 풀(`512M`)·락 대기 시간(`3초`) 및 컨테이너 CPU 한도 조정
+- **측정 조건**: 단일 호스트의 Docker Compose(`docker-compose.perf.yml`, `perf` 프로필) 기준 결과이며, 컨테이너 자원 한도 상향과 애플리케이션·DB 설정 튜닝이 함께 반영되었습니다.
+- **내구성 설정 구분**: `perf` 환경 MySQL에는 부하 측정용으로 `innodb_flush_log_at_trx_commit=2`, `sync_binlog=0`을 적용했으므로 운영 환경의 트랜잭션 내구성 기준과는 구분해 해석합니다.
+
 <details>
 <summary>부하테스트 대시보드</summary>
 
@@ -208,7 +212,7 @@ docker compose down
 
 ## 🧪 테스트
 
-백엔드는 Mockito 기반 서비스 단위 테스트, MockMvc 기반 웹 테스트, 실제 MySQL을 사용하는 Repository 테스트와 인증·캐시·이벤트·결제 통합 테스트로 구성합니다.
+백엔드는 Mockito 기반 서비스 단위 테스트, MockMvc 기반 웹 테스트, `Testcontainers(MySQL·Redis)` 격리 환경의 Repository 테스트와 동시성·인증·캐시·이벤트·결제 통합 테스트로 구성하며, GitHub Actions CI 파이프라인에서 PR마다 자동 실행합니다.
 
 ```bash
 cd backend
