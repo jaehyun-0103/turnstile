@@ -17,7 +17,7 @@ public enum TokenType {
 
     /**
      * 현재 토큰의 레벨이 요청된 API의 요구 레벨을 충족하는지 검증합니다.
-     * PAYMENT 토큰은 오직 PAYMENT 전용 API에서만 사용되도록 격리합니다.
+     * PAYMENT 전용 API는 PAYMENT 토큰만 허용하며, 그 외 API는 요구 레벨 이상의 토큰을 허용합니다.
      */
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public boolean hasAccess(TokenType required) {
