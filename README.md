@@ -182,7 +182,7 @@ DB_PASSWORD=your_root_password
 SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/turnstile?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&rewriteBatchedStatements=true&profileSQL=false
 
 # 공백 없는 UTF-8 기준 32바이트 이상의 새로운 임의 키를 입력합니다.
-# 빈 값과 기존에 공개된 키는 사용할 수 없습니다.
+# 빈 값과 공백이 포함된 키는 사용할 수 없습니다.
 JWT_SECRET=
 ```
 
