@@ -64,7 +64,7 @@ jobs:
         run: |
           set -euo pipefail
           remote_command=$(cat <<EOF
-          set -euo pipefail
+          set -eu
           cd /home/ubuntu/turnstile
           sudo -u ubuntu git -C /home/ubuntu/turnstile pull --ff-only origin main
           sed -i 's/^IMAGE_TAG=.*/IMAGE_TAG=${IMAGE_TAG}/' /home/ubuntu/turnstile/.env.prod
