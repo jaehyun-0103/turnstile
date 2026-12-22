@@ -17,7 +17,7 @@
 | 담당 범위 | 기획, 시스템 설계, 프론트엔드, 백엔드, 인프라, 테스트 |
 | 주요 기능 | 로그인, 콘서트 조회, 대기열, 좌석 임시 점유, 결제, 잔액 충전, 예매 내역 조회 |
 | 핵심 목표 | 동시성 제어, 트래픽 완충, 데이터 정합성, 메트릭·로그 기반 모니터링 |
-| 배포 환경 | 로컬 Docker Compose, Nginx / AWS EC2 수동 배포(`workflow_dispatch`) 검증 *(비용 관리를 위해 검증 후 인스턴스 중지)* |
+| 배포 환경 | 로컬 Docker Compose, Nginx / AWS EC2·RDS·SSM 기반 CI/CD 자동·수동 배포 검증 *(비용 관리를 위해 검증 후 리소스 정리)* |
 
 ## 🛠️ 기술 스택
 
@@ -28,7 +28,7 @@
 | Data | MySQL 8.0, Redis 7.4 |
 | Test | JUnit 5, Mockito, MockMvc, Spring Boot Test, Testcontainers, nGrinder |
 | Observability | Actuator, Micrometer, Prometheus, Grafana |
-| Infra / CI·CD | Docker, Docker Compose, Nginx, GitHub Actions, Docker Hub / 배포 대상: AWS EC2 |
+| Infra / CI·CD | Docker, Docker Compose, Nginx, GitHub Actions, Docker Hub / AWS (EC2, RDS, SSM) |
 
 ## 🏗️ 아키텍처 및 예매 흐름
 
