@@ -129,7 +129,7 @@ JWT의 유효성과 토큰 종류는 Interceptor에서 먼저 검증해 권한�
 | 데이터 정합성 | 동일 좌석 중복 예약 0건, 동일 그룹 중복 PAID 결제 없음, 매출 대조 오차 0원 |
 | HTTP 오류 관측 | Grafana에서 5xx 요청률 상승 미관측 / Errors와 Response Errors 별도 집계 |
 
-- **주요 튜닝 항목**: HikariCP 풀 확장(`40 → 80`), Tomcat 스레드·커넥션 조정(`threads.max 400 → 200`, `accept-count 200 → 500`, `max-connections 4096`), Redis Lettuce 풀 및 타임아웃(`250ms`) 적용, MySQL 버퍼 풀(`512M`)·락 대기 시간(`3초`) 및 컨테이너 CPU 한도 조정
+- **주요 튜닝 항목**: HikariCP 풀 확장(`40 → 80`), Tomcat 스레드·커넥션 조정(`threads.max 400 → 200`, `accept-count 200 → 500`, `max-connections 4096`), Redis 명령 타임아웃(`250ms`) 적용, MySQL 버퍼 풀(`512M`)·락 대기 시간(`3초`) 및 컨테이너 CPU 한도 조정
 - **측정 조건**: 단일 호스트의 Docker Compose(`docker-compose.perf.yml`, `perf` 프로필) 기준 결과이며, 컨테이너 자원 한도 상향과 애플리케이션·DB 설정 튜닝이 함께 반영되었습니다.
 - **내구성 설정 구분**: `perf` 환경 MySQL에는 부하 측정용으로 `innodb_flush_log_at_trx_commit=2`, `sync_binlog=0`을 적용했으므로 운영 환경의 트랜잭션 내구성 기준과는 구분해 해석합니다.
 
